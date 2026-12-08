@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Striker Showdown — Soccer Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⚽ Striker Showdown</h1>
+  <p>5-a-side arcade soccer. You are <b style="color:#7fb8ff">Azure FC</b> (blue, attacking right) against <b style="color:#ff9a94">Crimson FC</b> (red). First to the final whistle wins.</p>
+</header>
+
+<div id="scoreboard">
+  <div class="team home">
+    <span class="dot"></span>
+    <span class="name">Azure FC</span>
+    <span class="score" id="scoreBlue">0</span>
+  </div>
+  <div id="clockBox">
+    <span id="clock">02:00</span>
+    <span id="clockLabel">MATCH CLOCK</span>
+  </div>
+  <div class="team away">
+    <span class="score" id="scoreRed">0</span>
+    <span class="name">Crimson FC</span>
+    <span class="dot"></span>
+  </div>
+</div>
+
+<div id="pitchWrap">
+  <canvas id="game" width="960" height="600"></canvas>
+
+  <div id="goalBanner">GOAL!<small id="goalScorer"></small></div>
+
+  <div class="overlay" id="titleOverlay">
+    <h2>Striker <span class="gold">Showdown</span></h2>
+    <p>Two minutes on the clock, five players a side, one ball. Dribble past the
+    reds, beat their keeper, and put Azure FC ahead before full time.</p>
+    <div class="keys">
+      <b>W A S D</b> / <b>← ↑ ↓ →</b> move &nbsp;·&nbsp; <b>Shift</b> sprint<br>
+      <b>Space</b> shoot at goal &nbsp;·&nbsp; <b>Click</b> pass toward the pointer<br>
+      <b>P</b> pause &nbsp;·&nbsp; <b>M</b> sound &nbsp;·&nbsp; <b>R</b> restart match
+    </div>
+    <button class="bigBtn" id="startBtn">Kick Off</button>
+    <p style="font-size:12px;color:#9db8a8">Arcade rules: the touchlines keep the ball in play, so the action never stops.</p>
+  </div>
+
+  <div class="overlay hidden" id="endOverlay">
+    <h2 id="endTitle">Full Time</h2>
+    <p id="endText"></p>
+    <button class="bigBtn" id="againBtn">Play Again</button>
+    <p style="font-size:12px;color:#9db8a8">or press <b>R</b> to restart</p>
+  </div>
+
+  <div class="overlay hidden" id="pauseOverlay">
+    <h2>Paused</h2>
+    <p>Take a breather — the clock is stopped.</p>
+    <button class="bigBtn" id="resumeBtn">Resume</button>
+  </div>
+</div>
+
+<div id="controls">
+  <span class="hint"><b>Tip:</b> the ringed blue player is yours — control switches to the blue player nearest the ball. Click anywhere to pass that way.</span>
+  <span class="buttons">
+    <button class="miniBtn" id="pauseBtn">⏸ Pause (P)</button>
+    <button class="miniBtn" id="soundBtn">🔊 Sound: On</button>
+    <button class="miniBtn" id="restartBtn">↻ Restart (R)</button>
+  </span>
+</div>
+
+<footer>Striker Showdown — a complete 5-a-side soccer game. Runs fully offline from these static files; no network, no libraries.</footer>
+
+<script type="module" src="soccer.js"></script>
+</body>
+</html>
